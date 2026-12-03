@@ -1,0 +1,80 @@
+E1 · ÁRBOL DE CAJAS
+===================
+
+Abre index.html en el editor y completa los huecos ( ______ ).
+Cada nivel de sangría (4 espacios) es un nivel más dentro.
+El de arriba es el PADRE de los que están justo debajo y más dentro.
+Los que están justo debajo son sus HIJOS. Los de más abajo son nietos, no hijos.
+
+section.ofertas
+    div.titulo-ofertas
+        h2
+        a
+    div.tarjetas
+        div.tarjeta
+            img
+            div.contenido
+                h3
+                div.pie-tarjeta
+                    p
+                    button
+        div.tarjeta
+            img
+            div.contenido
+                h3
+                div.pie-tarjeta
+                    p
+                    button
+        div.tarjeta
+            img
+            div.contenido
+                h3
+                div.pie-tarjeta
+                    p
+                    button
+        div.tarjeta
+            img
+            div.contenido
+                h3
+                div.pie-tarjeta
+                    p
+                    button
+        div.tarjeta
+            img
+            div.contenido
+                h3
+                div.pie-tarjeta
+                    p
+                    button
+        div.tarjeta
+            img
+            div.contenido
+                h3
+                div.pie-tarjeta
+                    p
+                    button
+
+
+PREGUNTAS (responde al lado de cada una)
+-----------------------------------------
+
+1. ¿Quién es el PADRE de .tarjeta?
+   Respuesta: div.tarjetas.
+
+2. ¿Cuántos HIJOS tiene .tarjetas? ¿Cuáles son?
+   Respuesta: Tiene 6 hijos. Todos son div.tarjeta.
+
+3. ¿El h3 es hijo de .tarjeta? (Ojo: hijo = justo un nivel más dentro)
+   Respuesta: No. Su padre directo es div.contenido.
+               El h3 es nieto de div.tarjeta.
+
+4. Quiero las 6 tarjetas una al lado de la otra.
+   ¿En qué elemento escribo display: flex?
+   Respuesta: En div.tarjetas, su padre.
+
+5. Quiero el precio y el botón en la misma línea.
+   ¿En qué elemento escribo display: flex?
+   Respuesta: En div.pie-tarjeta, que contiene al p y al button.
+
+6. Si escribo display: flex en .tarjeta, ¿qué cajas se ponen en fila?
+   Respuesta: Se ponen en fila sus hijos directos: img y div.contenido.

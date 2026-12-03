@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Apuntes de repaso: Flexbox, centrado y HTML</title>
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* La flecha gira cuando el bloque está abierto (Bootstrap cambia aria-expanded) */
+        .btn-desplegar .flecha { display: inline-block; transition: transform .35s ease; }
+        .btn-desplegar[aria-expanded="true"] .flecha { transform: rotate(180deg); }
+        .collapsing { transition: height .45s ease; }
+
+        /* Diagramas de cajas: padre en rojo, hijos en azul, nietos en verde */
+        .demo-padre { border: 3px solid #dc3545; border-radius: .5rem; padding: .6rem; background: #fff5f5; }
+        .demo-hijo { border: 3px dashed #0d6efd; border-radius: .5rem; padding: .5rem; background: #f0f6ff; }
+        .demo-nieto { border: 2px dotted #198754; border-radius: .4rem; padding: .3rem .5rem; background: #effaf3; font-size: .8rem; }
+        .demo-etiqueta { font-family: var(--bs-font-monospace); font-size: .75rem; font-weight: bold; }
+        .demo-padre > .demo-etiqueta { color: #dc3545; }
+        .demo-hijo > .demo-etiqueta { color: #0d6efd; }
+
+        /* Diagrama de centrado */
+        .demo-sobra { background: repeating-linear-gradient(45deg, #ffe08a, #ffe08a 6px, #fff3c4 6px, #fff3c4 12px); }
+
+        /* Diagrama del modelo de caja */
+        .caja-margin { background: #ffd8a8; padding: 1rem; }
+        .caja-border { background: #343a40; padding: 4px; }
+        .caja-padding { background: #b2f2bb; padding: 1rem; }
+        .caja-contenido { background: #a5d8ff; padding: .6rem; text-align: center; }
+    </style>
+</head>
+<body class="bg-light">
+<!-- CONTENIDO PARA MOODLE: copiar desde aquí -->
+<div class="container py-4" style="max-width: 920px;">
+
+    <!-- Encabezado -->
+    <header class="p-4 mb-4 bg-dark text-white rounded-3 shadow-sm">
+        <span class="badge bg-warning text-dark mb-2">Lenguaje de Marcas</span>
+        <h1 class="display-6 fw-bold mb-2">Apuntes de repaso</h1>
+        <p class="lead mb-3">Para leer en casa, con calma. Si entiendes estas páginas, entiendes el 80 % de los errores que te van a aparecer en el examen.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <span class="badge rounded-pill text-bg-light">📦 Padre e hijos</span>
+            <span class="badge rounded-pill text-bg-light">🎯 Centrar la caja correcta</span>
+            <span class="badge rounded-pill text-bg-light">🧱 HTML nuevo</span>
+            <span class="badge rounded-pill text-bg-light">✅ Autotest</span>
+        </div>
+    </header>
+
+    <!-- Índice -->
+    <nav class="nav nav-pills flex-wrap gap-2 mb-4">
+        <a class="nav-link active" href="#flex">1. Flexbox: padre e hijos</a>
+        <a class="nav-link border" href="#centrar">2. Centrar</a>
+        <a class="nav-link border" href="#html">3. HTML nuevo</a>
+        <a class="nav-link border" href="#nuevo-css">4. CSS nuevo</a>
+        <a class="nav-link border" href="#errores">5. Errores típicos</a>
+        <a class="nav-link border" href="#autotest">✅ Autotest</a>
+    </nav>
+
+    <!-- ===================== 1. FLEX ===================== -->
+    <section id="flex" class="mb-5">
+        <h2 class="h3 border-bottom border-warning border-3 pb-2 mb-3">1. Flexbox: el que ordena es el padre</h2>
+
+        <h3 class="h5">El problema</h3>
+        <p>Quieres poner las tarjetas en fila, escribes <code>display: flex</code> en <code>.tarjeta</code>… y las tarjetas siguen una debajo de la otra. Encima, ahora la foto de cada tarjeta se ha puesto al lado de su texto. ¿Qué ha pasado?</p>
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h3 class="h6 fw-bold">📚 La estantería y los libros</h3>
+                <p class="mb-2">Piensa en una <strong>estantería</strong> con <strong>libros</strong>. Los libros no se ordenan solos: el que decide si van de pie uno al lado del otro, si hay espacio entre ellos o si pasan al estante de abajo cuando no entran, es <strong>la estantería</strong>.</p>
+                <ul class="mb-0">
+                    <li>La estantería es el <strong>padre</strong>. Los libros son sus <strong>hijos</strong>.</li>
+                    <li><code>display: flex</code> es la orden "pon a tus hijos en fila". Se la das a la <strong>estantería</strong>.</li>
+                    <li>Si le das esa orden a <strong>un libro</strong>, el libro ordena lo que tiene dentro (sus páginas), no a los otros libros.</li>
+                    <li>Lo único que se le dice a cada libro es <strong>cuánto mide</strong> (<code>width</code>).</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 class="h5">Padre, hijo, nieto</h3>
+        <p>Un elemento es <strong>hijo</strong> de otro si está escrito <strong>directamente</strong> dentro, un nivel de sangría más. Si está dos niveles más dentro, es <strong>nieto</strong>, y el flex del abuelo no lo toca.</p>
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+<pre class="bg-dark text-light p-3 rounded small mb-0 h-100"><code>&lt;div class="estanteria"&gt;        &lt;!-- PADRE --&gt;
+    &lt;div class="libro"&gt;          &lt;!-- HIJO --&gt;
+        &lt;img src="img/tapa.webp" alt="Tapa"&gt;  &lt;!-- NIETO --&gt;
+        &lt;p&gt;Título&lt;/p&gt;             &lt;!-- NIETO --&gt;
+    &lt;/div&gt;
+    &lt;div class="libro"&gt;...&lt;/div&gt;  &lt;!-- HIJO --&gt;
+    &lt;div class="libro"&gt;...&lt;/div&gt;  &lt;!-- HIJO --&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+            <div class="col-md-6">
+<pre class="bg-white border p-3 rounded small mb-0 h-100"><code>estanteria          ← padre de los 3 libros
+    libro           ← hijo
+        img         ← nieto (hijo de libro)
+        p           ← nieto (hijo de libro)
+    libro           ← hijo
+    libro           ← hijo</code></pre>
+            </div>
+        </div>
+        <p><strong>Truco:</strong> antes de escribir flex, dibuja este árbol. Pregúntate: "¿qué cajas quiero mover?" Esas son los hijos. "¿Quién las tiene dentro, justo un nivel arriba?" Ese es el padre, y ahí va el flex.</p>
+
+        <h3 class="h5">Míralo con tus ojos</h3>
+        <p>Rojo = padre (<code>.estanteria</code>). Azul = hijos (<code>.libro</code>). Verde = nietos (lo que hay dentro de cada libro).</p>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <p class="small fw-bold mb-1">A. Sin flex</p>
+                <div class="demo-padre">
+                    <span class="demo-etiqueta">.estanteria</span>
+                    <div class="demo-hijo mt-1"><span class="demo-etiqueta">.libro</span><div class="demo-nieto">img</div><div class="demo-nieto mt-1">p</div></div>
+                    <div class="demo-hijo mt-1"><span class="demo-etiqueta">.libro</span><div class="demo-nieto">img</div><div class="demo-nieto mt-1">p</div></div>
+                    <div class="demo-hijo mt-1"><span class="demo-etiqueta">.libro</span><div class="demo-nieto">img</div><div class="demo-nieto mt-1">p</div></div>
+                </div>
+                <p class="small text-body-secondary mt-1 mb-0">Los <code>div</code> son de bloque: uno debajo del otro.</p>
+            </div>
+            <div class="col-md-4">
+                <p class="small fw-bold mb-1 text-success">B. Flex en el PADRE ✅</p>
+                <div class="demo-padre">
+                    <span class="demo-etiqueta">.estanteria { display: flex }</span>
+                    <div class="d-flex gap-1 mt-1">
+                        <div class="demo-hijo flex-fill"><span class="demo-etiqueta">.libro</span><div class="demo-nieto">img</div><div class="demo-nieto mt-1">p</div></div>
+                        <div class="demo-hijo flex-fill"><span class="demo-etiqueta">.libro</span><div class="demo-nieto">img</div><div class="demo-nieto mt-1">p</div></div>
+                        <div class="demo-hijo flex-fill"><span class="demo-etiqueta">.libro</span><div class="demo-nieto">img</div><div class="demo-nieto mt-1">p</div></div>
+                    </div>
+                </div>
+                <p class="small text-body-secondary mt-1 mb-0">Los <strong>hijos</strong> se ponen en fila. Los nietos no cambian.</p>
+            </div>
+            <div class="col-md-4">
+                <p class="small fw-bold mb-1 text-danger">C. Flex en el HIJO ❌</p>
+                <div class="demo-padre">
+                    <span class="demo-etiqueta">.estanteria</span>
+                    <div class="demo-hijo mt-1"><span class="demo-etiqueta">.libro { display: flex }</span><div class="d-flex gap-1"><div class="demo-nieto flex-fill">img</div><div class="demo-nieto flex-fill">p</div></div></div>
+                    <div class="demo-hijo mt-1"><span class="demo-etiqueta">.libro { display: flex }</span><div class="d-flex gap-1"><div class="demo-nieto flex-fill">img</div><div class="demo-nieto flex-fill">p</div></div></div>
+                    <div class="demo-hijo mt-1"><span class="demo-etiqueta">.libro { display: flex }</span><div class="d-flex gap-1"><div class="demo-nieto flex-fill">img</div><div class="demo-nieto flex-fill">p</div></div></div>
+                </div>
+                <p class="small text-body-secondary mt-1 mb-0">Los libros siguen uno debajo del otro. Lo que se puso en fila es <strong>lo de dentro</strong> de cada libro.</p>
+            </div>
+        </div>
+
+        <h3 class="h5">Las propiedades y dónde van</h3>
+        <div class="table-responsive mb-3">
+            <table class="table table-sm table-bordered table-striped align-middle mb-0">
+                <thead class="table-dark"><tr><th>Propiedad</th><th>Qué hace</th><th>Va en</th></tr></thead>
+                <tbody>
+                    <tr><td><code>display: flex</code></td><td>Pone a los hijos en fila</td><td>padre</td></tr>
+                    <tr><td><code>gap: 1rem</code></td><td>Espacio entre hijo e hijo</td><td>padre</td></tr>
+                    <tr><td><code>flex-direction: column</code></td><td>Los hijos en columna, uno debajo del otro</td><td>padre</td></tr>
+                    <tr><td><code>justify-content</code></td><td>Reparte los hijos a lo largo: <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code></td><td>padre</td></tr>
+                    <tr><td><code>align-items</code></td><td>Alinea los hijos en la otra dirección (en una fila: en vertical): <code>center</code>, <code>flex-start</code>, <code>stretch</code></td><td>padre</td></tr>
+                    <tr><td><code>flex-wrap: wrap</code></td><td>Si los hijos no entran, pasan a otra fila</td><td>padre</td></tr>
+                    <tr><td><code>width</code></td><td>Cuánto mide cada uno</td><td><strong>hijo</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+<pre class="bg-dark text-light p-3 rounded small"><code>.estanteria{
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.libro{
+    width: 30%;
+}</code></pre>
+        <div class="alert alert-info mb-0"><strong>Un elemento puede ser padre e hijo a la vez.</strong> <code>.libro</code> es hijo de <code>.estanteria</code> y padre de su <code>img</code> y su <code>p</code>. Si quieres ordenar lo de dentro del libro, el flex va en <code>.libro</code>; si quieres ordenar los libros, va en <code>.estanteria</code>. Primero decide <strong>qué</strong> quieres mover.</div>
+    </section>
+
+    <!-- ===================== 2. CENTRAR ===================== -->
+    <section id="centrar" class="mb-5">
+        <h2 class="h3 border-bottom border-warning border-3 pb-2 mb-3">2. Centrar: ¿qué caja?</h2>
+
+        <h3 class="h5">El problema</h3>
+        <p>Sabes la receta <code>width: 80%; margin: 0 auto;</code>, pero la pones en el <code>h2</code>, en el <code>body</code> o en un <code>button</code>, y no hace lo que esperabas. La receta está bien: lo que falla es <strong>la caja</strong>.</p>
+
+        <h3 class="h5">Qué hace realmente <code>margin: 0 auto</code></h3>
+        <p><code>auto</code> significa "reparte en partes iguales el espacio que <strong>sobra</strong> a la izquierda y a la derecha". Para que funcione tienen que pasar dos cosas:</p>
+        <ol>
+            <li><strong>La caja tiene que ser de bloque.</strong> Las cajas en línea (<code>a</code>, <code>span</code>, <code>img</code>, <code>button</code>, <code>input</code>) se acomodan como palabras dentro de una línea de texto: no tienen "lados" que repartir.</li>
+            <li><strong>Tiene que sobrar espacio.</strong> Una caja de bloque sin <code>width</code> ya ocupa el 100 % de su padre. Si no sobra nada, no hay nada que repartir.</li>
+        </ol>
+        <div class="mb-3">
+            <p class="small fw-bold mb-1">Padre (100 %) con un hijo de <code>width: 60%; margin: 0 auto;</code></p>
+            <div class="demo-padre p-0 overflow-hidden">
+                <div class="d-flex">
+                    <div class="demo-sobra text-center small py-3" style="width: 20%;">sobra 20 %</div>
+                    <div class="demo-hijo text-center small py-3 rounded-0" style="width: 60%;">la caja: 60 %</div>
+                    <div class="demo-sobra text-center small py-3" style="width: 20%;">sobra 20 %</div>
+                </div>
+            </div>
+            <p class="small text-body-secondary mt-1 mb-0">Sobra un 40 %. <code>auto</code> lo parte en dos: 20 % a cada lado. Si la caja midiera 100 %, sobraría 0.</p>
+        </div>
+
+        <h3 class="h5">Las 3 preguntas</h3>
+        <div class="table-responsive mb-3">
+            <table class="table table-sm table-bordered align-middle mb-0">
+                <thead class="table-dark"><tr><th>Pregunta</th><th>Si la respuesta es NO…</th></tr></thead>
+                <tbody>
+                    <tr><td>1. ¿Es esta la caja que quiero centrar? (Si centro <code>body</code>, se encoge <strong>todo</strong>, también la cabecera con su color de fondo.)</td><td>Busca la caja que envuelve <strong>solo</strong> lo que quieres centrar.</td></tr>
+                    <tr><td>2. ¿Es de bloque?</td><td>O la vuelves bloque (<code>display: block</code>, típico en <code>img</code>), o la centras <strong>desde su padre</strong>: <code>text-align: center</code>, o <code>display: flex</code> + <code>justify-content: center</code>.</td></tr>
+                    <tr><td>3. ¿Tiene <code>width</code> o <code>max-width</code> menor que su padre?</td><td>Dale un ancho. Sin ancho, no sobra espacio.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <div class="alert alert-warning h-100 mb-0">
+                    <strong>Centrar la caja ≠ centrar el texto.</strong> <code>margin: 0 auto</code> mueve la caja. <code>text-align: center</code> centra lo que hay <strong>dentro</strong> (texto y elementos en línea). Un <code>h2</code> centrado con margin pero sin text-align tiene el texto a la izquierda de su caja.
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="alert alert-info h-100 mb-0">
+                    <strong><code>width</code> o <code>max-width</code>.</strong> <code>width: 1000px</code> mide 1000 siempre, aunque la pantalla sea más pequeña (aparece scroll). <code>max-width: 1000px</code> mide <em>como mucho</em> 1000: en el móvil se encoge. Los dos centran igual con <code>margin: 0 auto</code>.
+                </div>
+            </div>
+        </div>
+<pre class="bg-dark text-light p-3 rounded small mb-0"><code>/* Centrar el contenido sin encoger la cabecera */
+.contenedor{
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Centrar una imagen (es en línea: primero bloque) */
+.foto-grande{
+    display: block;
+    width: 50%;
+    margin: 0 auto;
+}
+
+/* Centrar un botón desde su padre */
+.zona-boton{
+    display: flex;
+    justify-content: center;
+}</code></pre>
+    </section>
+
+    <!-- ===================== 3. HTML ===================== -->
+    <section id="html" class="mb-5">
+        <h2 class="h3 border-bottom border-warning border-3 pb-2 mb-3">3. HTML nuevo</h2>
+
+        <h3 class="h5">Estructura semántica</h3>
+        <p>"Semántico" quiere decir que la etiqueta <strong>dice qué es</strong> lo que tiene dentro. Un <code>div</code> no dice nada; un <code>nav</code> dice "esto es un menú". Lo leen Google, los lectores de pantalla y tus compañeros.</p>
+<pre class="bg-dark text-light p-3 rounded small"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mi viaje · Inicio&lt;/title&gt;
+    &lt;meta name="description" content="Una frase que resume la página."&gt;
+    &lt;link rel="stylesheet" href="css/estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt; logo + &lt;nav&gt; menú &lt;/nav&gt; &lt;/header&gt;
+    &lt;main&gt;
+        &lt;section&gt; un tema, con su h2
+            &lt;article&gt; algo que se entiende solo (una oferta, una noticia) &lt;/article&gt;
+        &lt;/section&gt;
+        &lt;aside&gt; algo lateral (un consejo, un anuncio) &lt;/aside&gt;
+    &lt;/main&gt;
+    &lt;footer&gt; contacto, legal &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <ul>
+            <li><code>main</code>: <strong>uno solo</strong> por página, con el contenido principal.</li>
+            <li><code>figure</code> + <code>figcaption</code>: una imagen con su pie de foto. El <code>alt</code> describe la imagen para quien no la ve; el <code>figcaption</code> es un texto visible para todos.</li>
+            <li>Títulos en orden: un <code>h1</code> por página, <code>h2</code> para las secciones, <code>h3</code> dentro de ellas. No elijas el <code>h</code> por el tamaño: el tamaño se cambia con CSS.</li>
+        </ul>
+
+        <h3 class="h5">Enlaces</h3>
+        <div class="table-responsive mb-3">
+            <table class="table table-sm table-bordered table-striped align-middle mb-0">
+                <thead class="table-dark"><tr><th>Quiero…</th><th>Cómo se escribe</th></tr></thead>
+                <tbody>
+                    <tr><td>Bajar a otra parte de la misma página</td><td><code>&lt;a href="#contacto"&gt;</code> y, en el destino, <code>id="contacto"</code></td></tr>
+                    <tr><td>Abrir el correo</td><td><code>&lt;a href="mailto:hola@ejemplo.com"&gt;</code></td></tr>
+                    <tr><td>Llamar por teléfono (en el móvil)</td><td><code>&lt;a href="tel:+34600000000"&gt;</code> (sin espacios)</td></tr>
+                    <tr><td>Abrir otra web en una pestaña nueva</td><td><code>&lt;a href="https://…" target="_blank"&gt;</code></td></tr>
+                    <tr><td>Ir a otra página mía</td><td><code>&lt;a href="contacto.html"&gt;</code> (ruta relativa)</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="h5">Tablas</h3>
+        <p>Para <strong>datos</strong> en filas y columnas. Se escriben <strong>fila por fila</strong>: cada <code>tr</code> es una fila, y dentro van sus celdas de izquierda a derecha.</p>
+        <div class="row g-3 mb-3">
+            <div class="col-md-7">
+<pre class="bg-dark text-light p-3 rounded small mb-0 h-100"><code>&lt;table&gt;
+    &lt;caption&gt;Horario de la biblioteca&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Día&lt;/th&gt;
+            &lt;th&gt;Abre&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Lunes&lt;/td&gt;
+            &lt;td&gt;9:00&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Martes&lt;/td&gt;
+            &lt;td&gt;10:00&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            </div>
+            <div class="col-md-5">
+                <ul class="small">
+                    <li><code>caption</code>: título de la tabla.</li>
+                    <li><code>thead</code> / <code>tbody</code> / <code>tfoot</code>: zonas de cabecera, datos y pie.</li>
+                    <li><code>th</code>: celda de cabecera (sale en negrita y centrada). <code>td</code>: celda de dato.</li>
+                    <li><code>colspan="3"</code>: una celda que ocupa 3 columnas.</li>
+                </ul>
+<pre class="bg-dark text-light p-3 rounded small mb-0"><code>table{
+    border-collapse: collapse;
+}
+th, td{
+    border: 1px solid #999999;
+    padding: 0.5rem;
+}</code></pre>
+                <p class="small text-body-secondary mt-1 mb-0">Sin <code>border-collapse</code>, cada celda tiene su propio borde y se ven líneas dobles.</p>
+            </div>
+        </div>
+
+        <h3 class="h5">Formularios</h3>
+        <p>Cada campo necesita <strong>tres cosas</strong>:</p>
+<pre class="bg-dark text-light p-3 rounded small"><code>&lt;label for="ciudad"&gt;Ciudad&lt;/label&gt;
+&lt;input type="text" id="ciudad" name="ciudad"&gt;</code></pre>
+        <ul>
+            <li><code>for</code> del label = <code>id</code> del campo: al hacer clic en el texto, se activa el campo. Además, un lector de pantalla lee el texto al entrar en el campo.</li>
+            <li><code>name</code>: el nombre con el que se envía el dato. <strong>Sin <code>name</code>, el dato no se envía.</strong> Con <code>method="get"</code> lo ves en la barra de direcciones: <code>?ciudad=Sevilla</code>.</li>
+            <li>Los <code>radio</code> de un mismo grupo llevan el <strong>mismo <code>name</code></strong> (así solo se puede marcar uno) y distinto <code>id</code> y <code>value</code>.</li>
+        </ul>
+        <div class="table-responsive mb-0">
+            <table class="table table-sm table-bordered table-striped align-middle mb-0">
+                <thead class="table-dark"><tr><th>Quiero pedir…</th><th>Campo</th></tr></thead>
+                <tbody>
+                    <tr><td>Un texto corto</td><td><code>&lt;input type="text"&gt;</code></td></tr>
+                    <tr><td>Un email (el navegador comprueba la @)</td><td><code>&lt;input type="email"&gt;</code></td></tr>
+                    <tr><td>Una contraseña (sale con puntos)</td><td><code>&lt;input type="password"&gt;</code></td></tr>
+                    <tr><td>Un número, con mínimo y máximo</td><td><code>&lt;input type="number" min="1" max="9"&gt;</code></td></tr>
+                    <tr><td>Una fecha (aparece un calendario)</td><td><code>&lt;input type="date"&gt;</code></td></tr>
+                    <tr><td>Una opción entre pocas, a la vista</td><td><code>&lt;input type="radio"&gt;</code> (mismo <code>name</code>)</td></tr>
+                    <tr><td>Sí o no / varias marcadas</td><td><code>&lt;input type="checkbox"&gt;</code></td></tr>
+                    <tr><td>Una opción entre muchas, en una lista</td><td><code>&lt;select&gt;</code> con <code>&lt;option&gt;</code></td></tr>
+                    <tr><td>Un texto largo, de varias líneas</td><td><code>&lt;textarea&gt;&lt;/textarea&gt;</code></td></tr>
+                    <tr><td>Agrupar campos con un título</td><td><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code></td></tr>
+                    <tr><td>Enviar</td><td><code>&lt;button type="submit"&gt;</code></td></tr>
+                    <tr><td>Campo obligatorio / texto de ejemplo en gris</td><td>atributos <code>required</code> / <code>placeholder="…"</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================== 4. CSS NUEVO ===================== -->
+    <section id="nuevo-css" class="mb-5">
+        <h2 class="h3 border-bottom border-warning border-3 pb-2 mb-3">4. CSS nuevo: :hover, flex-wrap, box-sizing</h2>
+
+        <h3 class="h5"><code>:hover</code>: mientras el ratón está encima</h3>
+        <p>Es una regla aparte, que solo se aplica mientras el ratón está encima del elemento. Va <strong>pegada</strong> al selector, sin espacio. Dentro se pone <strong>solo lo que cambia</strong>.</p>
+<pre class="bg-dark text-light p-3 rounded small"><code>.boton{
+    background-color: #ffcc00;
+    cursor: pointer;         /* manita: "esto se puede tocar" */
+}
+.boton:hover{
+    background-color: #e6b800;
+}
+
+.menu a:hover{               /* los enlaces del menú, con el ratón encima */
+    text-decoration: underline;
+}</code></pre>
+        <p class="small text-body-secondary">Ojo: <code>.boton :hover</code> (con espacio) significa "cualquier cosa <strong>dentro</strong> del botón con el ratón encima". No es lo mismo.</p>
+
+        <h3 class="h5"><code>flex-wrap</code>: que bajen a otra fila</h3>
+        <p>Por defecto, un padre flex mete a <strong>todos</strong> sus hijos en una sola fila, aunque tenga que encogerlos. Con <code>flex-wrap: wrap</code>, cuando no entran, los que sobran pasan a la fila de abajo. Va en el <strong>padre</strong> (como todo lo de flex, salvo el ancho de cada hijo).</p>
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <p class="small fw-bold mb-1">Sin wrap: 5 hijos de 30 %, apretados</p>
+                <div class="demo-padre d-flex gap-1">
+                    <div class="demo-hijo flex-fill text-center small px-0">1</div>
+                    <div class="demo-hijo flex-fill text-center small px-0">2</div>
+                    <div class="demo-hijo flex-fill text-center small px-0">3</div>
+                    <div class="demo-hijo flex-fill text-center small px-0">4</div>
+                    <div class="demo-hijo flex-fill text-center small px-0">5</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <p class="small fw-bold mb-1">Con wrap: 3 por fila</p>
+                <div class="demo-padre d-flex flex-wrap gap-1">
+                    <div class="demo-hijo text-center small" style="width: 30%;">1</div>
+                    <div class="demo-hijo text-center small" style="width: 30%;">2</div>
+                    <div class="demo-hijo text-center small" style="width: 30%;">3</div>
+                    <div class="demo-hijo text-center small" style="width: 30%;">4</div>
+                    <div class="demo-hijo text-center small" style="width: 30%;">5</div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="h5"><code>box-sizing</code>: cuánto mide de verdad una caja</h3>
+        <p>Cada caja tiene, de dentro hacia fuera: <strong>contenido</strong>, <strong>padding</strong> (relleno), <strong>border</strong> (borde) y <strong>margin</strong> (margen, el espacio de fuera).</p>
+        <div class="caja-margin rounded mb-2 small">
+            margin (fuera, transparente)
+            <div class="caja-border rounded mt-1">
+                <div class="caja-padding rounded">
+                    padding
+                    <div class="caja-contenido rounded mt-1">contenido</div>
+                </div>
+            </div>
+            <div class="text-end mt-1">border = la línea oscura</div>
+        </div>
+        <div class="row g-3 mb-0">
+            <div class="col-md-6">
+                <div class="alert alert-danger h-100 mb-0">
+                    <strong>Por defecto (<code>content-box</code>)</strong><br>
+                    <code>width</code> mide <strong>solo el contenido</strong>. El padding y el borde se suman por fuera.<br>
+                    <code>width: 300px; padding: 20px; border: 2px</code><br>
+                    → mide 300 + 40 + 4 = <strong>344px</strong>. Por eso un <code>width: 100%</code> con padding se sale de su padre.
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="alert alert-success h-100 mb-0">
+                    <strong>Con <code>border-box</code></strong><br>
+                    <code>width</code> mide <strong>todo</strong>: contenido + padding + borde.<br>
+                    Mismo código → mide <strong>300px</strong>. El contenido se encoge para que entre todo.
+<pre class="bg-dark text-light p-2 rounded small mt-2 mb-0"><code>*{
+    box-sizing: border-box;
+}</code></pre>
+                    <span class="small">El <code>*</code> es "todos los elementos". Se pone al principio del CSS.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 5. ERRORES ===================== -->
+    <section id="errores" class="mb-5">
+        <h2 class="h3 border-bottom border-warning border-3 pb-2 mb-3">5. Errores típicos: revisa esta lista antes de llamar al profe</h2>
+        <div class="list-group shadow-sm">
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-1"><label class="form-check-label" for="error-1">Puse <code>display: flex</code> en la caja que quiero mover, en lugar de en <strong>su padre</strong>.</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-2"><label class="form-check-label" for="error-2">Puse <code>gap</code>, <code>justify-content</code> o <code>flex-wrap</code> en un elemento que <strong>no tiene</strong> <code>display: flex</code> (no hacen nada).</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-3"><label class="form-check-label" for="error-3">Puse <code>margin: 0 auto</code> sin <code>width</code> ni <code>max-width</code>.</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-4"><label class="form-check-label" for="error-4">Quise centrar con <code>margin: auto</code> un elemento en línea (<code>a</code>, <code>span</code>, <code>img</code>, <code>button</code>).</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-5"><label class="form-check-label" for="error-5">Centré el <code>body</code> y se me encogió también la cabecera con su color.</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-6"><label class="form-check-label" for="error-6">Una caja con <code>width: 100%</code> y padding se sale por la derecha: me falta <code>box-sizing: border-box</code>.</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-7"><label class="form-check-label" for="error-7">El selector no coincide con el HTML: falta el punto de la clase, una letra distinta, un guion.</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-8"><label class="form-check-label" for="error-8">Escribí <code>.boton :hover</code> con espacio, en lugar de <code>.boton:hover</code>.</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-9"><label class="form-check-label" for="error-9">El <code>for</code> del label no es igual al <code>id</code> del campo (al hacer clic en el texto, no pasa nada).</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-10"><label class="form-check-label" for="error-10">A un campo le falta <code>name</code> (no aparece en la barra de direcciones al enviar).</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-11"><label class="form-check-label" for="error-11">Los radio de un grupo tienen <code>name</code> distintos (se pueden marcar los dos).</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-12"><label class="form-check-label" for="error-12">En una tabla, me olvidé un <code>&lt;tr&gt;</code> y las celdas se pegaron a la fila de arriba.</label></div>
+            <div class="list-group-item"><input class="form-check-input me-2" type="checkbox" id="error-13"><label class="form-check-label" for="error-13">La ruta de la imagen o del CSS está mal (<code>img/</code>, <code>css/</code>, mayúsculas, extensión <code>.webp</code> o <code>.jpg</code>).</label></div>
+        </div>
+    </section>
+
+    <!-- ===================== AUTOTEST ===================== -->
+    <section id="autotest" class="card border-success shadow-sm mb-4">
+        <div class="card-header bg-success text-white">
+            <h2 class="h5 mb-0">✅ Autotest: responde sin mirar, después comprueba</h2>
+        </div>
+        <div class="card-body">
+            <ol class="mb-3">
+                <li class="mb-2">Tienes <code>&lt;ul class="menu"&gt;</code> con 4 <code>&lt;li&gt;</code> dentro. Quieres los <code>li</code> en fila. ¿En qué selector escribes <code>display: flex</code>?</li>
+                <li class="mb-2">Pusiste <code>display: flex</code> en <code>.tarjeta</code>. ¿Qué se pone en fila: las tarjetas o lo que hay dentro de cada tarjeta?</li>
+                <li class="mb-2">Tienes 8 hijos con <code>width: 25%</code> en un padre flex, pero salen los 8 apretados en una fila. ¿Qué falta y dónde va?</li>
+                <li class="mb-2">Escribes <code>.ofertas{ margin: 0 auto; }</code> y no se centra. ¿Por qué?</li>
+                <li class="mb-2">Escribes <code>img{ width: 50%; margin: 0 auto; }</code> y no se centra. ¿Por qué y cómo lo arreglas?</li>
+                <li class="mb-2">Una caja tiene <code>width: 200px; padding: 10px; border: 5px solid</code>. ¿Cuánto mide de ancho sin <code>box-sizing</code>? ¿Y con <code>border-box</code>?</li>
+                <li class="mb-2">¿Cuál es la diferencia entre <code>section</code> y <code>article</code>?</li>
+                <li class="mb-2">Escribe el enlace que, al hacer clic, baja a <code>&lt;footer id="pie"&gt;</code>.</li>
+                <li class="mb-2">Haces clic en el texto de un label y no se activa el campo. ¿Qué revisas?</li>
+                <li class="mb-2">Quieres que el enlace <code>.ayuda</code> se subraye solo con el ratón encima. Escribe las dos reglas.</li>
+            </ol>
+            <button class="btn btn-sm btn-success btn-desplegar" type="button" data-bs-toggle="collapse" data-bs-target="#autotest-respuestas" aria-expanded="false" aria-controls="autotest-respuestas">Ver respuestas <span class="flecha">▾</span></button>
+            <div id="autotest-respuestas" class="collapse">
+                <ol class="mt-3 mb-0">
+                    <li class="mb-2">En <code>.menu</code> (el <code>ul</code>), porque es el padre de los <code>li</code>. No en <code>li</code> ni en el <code>nav</code>.</li>
+                    <li class="mb-2">Lo que hay <strong>dentro</strong> de cada tarjeta (sus hijos). Las tarjetas siguen una debajo de la otra.</li>
+                    <li class="mb-2">Falta <code>flex-wrap: wrap</code>, en el <strong>padre</strong>. Sin wrap, el padre encoge a los hijos para meterlos en una fila.</li>
+                    <li class="mb-2">Porque no tiene <code>width</code>: ya ocupa el 100 % y no sobra espacio para repartir.</li>
+                    <li class="mb-2">Porque <code>img</code> es en línea. Se arregla añadiendo <code>display: block</code> (o centrando desde el padre con <code>text-align: center</code> o flex).</li>
+                    <li class="mb-2">Sin <code>box-sizing</code>: 200 + 20 + 10 = <strong>230px</strong>. Con <code>border-box</code>: <strong>200px</strong>.</li>
+                    <li class="mb-2"><code>section</code> agrupa un tema (con su título); <code>article</code> es un contenido que se entiende solo (una oferta, una noticia). Una <code>section</code> puede tener varios <code>article</code>.</li>
+                    <li class="mb-2"><code>&lt;a href="#pie"&gt;Ir al pie&lt;/a&gt;</code></li>
+                    <li class="mb-2">Que el <code>for</code> del label sea exactamente igual al <code>id</code> del campo (mayúsculas, guiones), y que ese <code>id</code> no esté repetido.</li>
+                    <li class="mb-2"><code>.ayuda{ text-decoration: none; }</code> y <code>.ayuda:hover{ text-decoration: underline; }</code></li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-body-secondary small border-top pt-3">
+        <p class="mb-0"><strong>Cómo estudiar con estos apuntes:</strong> no los leas de corrido. Abre uno de tus ejercicios, rompe algo a propósito (saca el flex del padre, saca el <code>width</code>) y mira qué pasa. Lo que se rompe con tus manos, se entiende.</p>
+    </footer>
+
+</div>
+<!-- CONTENIDO PARA MOODLE: copiar hasta aquí -->
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* E1 · ¿Quién es el padre?
+   La "decoración" ya está hecha (bordes, colores, letras).
+   Tu trabajo va en las zonas marcadas con PASO, al final del archivo.
+   Antes de escribir CSS, completa arbol.txt. */
+
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333333;
+}
+
+img{
+    max-width: 100%;
+}
+
+a{
+    color: cornflowerblue;
+    text-decoration: none;
+}
+
+h2{
+    font-size: 2rem;
+    margin: 0;
+}
+
+.ofertas{
+    width: 80%;
+    margin: 2rem auto;
+}
+
+.titulo-ofertas{
+    margin-bottom: 1rem;
+}
+
+.tarjeta{
+    border: solid 2px #c3c3c3;
+    border-radius: 20px;
+}
+
+.tarjeta img{
+    width: 100%;
+    border-radius: 18px 18px 0px 0px;
+}
+
+.contenido{
+    padding: 1rem;
+}
+
+.contenido h3{
+    margin: 0 0 1rem 0;
+}
+
+.pie-tarjeta p{
+    margin: 0;
+}
+
+.precio{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.tarjeta button{
+    background-color: white;
+    padding: 8px 16px;
+    border: 2px solid #c3c3c3;
+    border-radius: 50px;
+    font-size: 1rem;
+}
+
+
+/* ===== PASO 2: haz visibles las cajas (padre e hijos) ===== */
+.tarjetas{
+    outline: 3px solid red;
+}
+
+.tarjeta{
+    outline: 2px dashed blue;
+}
+
+/* ===== PASO 3: las tarjetas en fila ===== */
+.tarjetas{
+    display: flex;
+    gap: 1rem;
+}
+
+/* ===== PASO 4: que bajen a otra fila (flex-wrap) ===== */
+.tarjetas{
+    flex-wrap: wrap;
+}
+
+.tarjeta{
+    width: 30%;
+}
+
+/* ===== PASO 5: precio y botón en la misma línea ===== */
+.pie-tarjeta{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===== AMPLIACIÓN: título y "Ver todas" en la misma línea ===== */
+.titulo-ofertas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+

@@ -1,0 +1,67 @@
+E2 · PREDECIR, PROBAR, EXPLICAR
+================================
+
+Para cada prueba:
+  1) PREDIGO: escribe qué crees que va a pasar ANTES de probar.
+  2) PASÓ: pruébalo y escribe qué pasó de verdad.
+  3) POR QUÉ: explícalo en una frase.
+Equivocarse en la predicción está bien: lo que cuenta es el POR QUÉ.
+
+
+PRUEBA A
+    .ofertas{
+        margin: 0 auto;
+    }
+PREDIGO: No voy a ver ningún cambio porque .ofertas ya ocupa todo el ancho
+         disponible y no queda espacio horizontal que repartir.
+PASÓ: La caja no cambió de posición ni de tamaño. Sigue ocupando el ancho
+      del body.
+POR QUÉ: .ofertas es una caja de bloque, pero mide lo mismo que su padre,
+         así que margin: 0 auto no tiene espacio libre que repartir.
+
+
+PRUEBA B
+    h2{
+        width: 50%;
+        margin: 0 auto;
+        outline: 2px solid blue;
+    }
+PREDIGO: La caja azul de 50% quedará centrada, mientras que su texto puede
+         permanecer alineado a la izquierda dentro de esa caja.
+PASÓ: El h2 ocupó la mitad del ancho y la caja quedó centrada. El texto
+      continuó alineado a la izquierda dentro de su caja.
+POR QUÉ: h2 es un elemento de bloque y su ancho es menor que el de su padre,
+         por eso margin: 0 auto sí centra la caja.
+
+
+PRUEBA C
+    .boton{
+        width: 250px;
+        margin: 0 auto;
+    }
+PREDIGO: El ancho del botón será de 250px, pero margin: 0 auto no lo
+         colocará en el centro.
+PASÓ: El botón tuvo 250px de ancho, pero permaneció al lado izquierdo.
+POR QUÉ: button se comporta como elemento en línea o en línea-bloque,
+         así que el auto no reparte espacio alrededor de su propia caja.
+
+
+PRUEBA D
+    body{
+        width: 80%;
+        margin: 0 auto;
+    }
+PREDIGO: Todo el contenido situado dentro de body se hará más estrecho y
+         quedará centrado con el mismo espacio a ambos lados.
+PASÓ: El body pasó a ocupar el 80% del ancho de la ventana y quedó centrado.
+      La cabecera y el pie dejaron de ocupar el borde completo.
+POR QUÉ: body es una caja de bloque más estrecha que la ventana, por lo que
+         margin: 0 auto puede repartir el espacio sobrante a izquierda y derecha.
+
+
+PASO 3 · box-sizing
+¿Cuánto mide de ancho el aviso amarillo ANTES del arreglo, si .ofertas mide 1000px?
+Cuenta: 1000px (width) + 40px (padding izq. + der.) + 4px (borde izq. + der.) = 1044px
+¿Y DESPUÉS del arreglo?
+Respuesta: 1000px de ancho. Con box-sizing: border-box, el width incluye
+           el contenido, el padding y el borde.

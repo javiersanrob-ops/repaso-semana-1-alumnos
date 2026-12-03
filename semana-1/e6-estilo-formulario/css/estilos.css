@@ -1,0 +1,52 @@
+/* E6 · Dar estilo al formulario
+   Lo básico ya está. Tu trabajo va en las zonas marcadas con PASO. */
+
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333333;
+    background-color: #f4f4f4;
+}
+
+.cabecera{
+    background-color: #ffcc00;
+    padding: 1rem 2rem;
+}
+
+.cabecera h1{
+    margin: 0;
+    font-size: 2rem;
+}
+
+.formulario h2{
+    margin-top: 0;
+}
+
+
+/* ===== PASO 1: la tarjeta del formulario, centrada ===== */
+
+
+
+/* ===== PASO 2: cada label encima de su campo ===== */
+
+
+
+/* ===== PASO 3: dos campos por fila ===== */
+
+
+
+/* ===== PASO 4: campos más cómodos ===== */
+
+
+
+/* ===== PASO 5: el botón y su :hover ===== */
+
+
+
+/* ===== PASO 6: el enlace de ayuda y su :hover ===== */
+
+
+
+/* ===== AMPLIACIÓN: la casilla alineada con su texto y :hover en los campos ===== */
+
+

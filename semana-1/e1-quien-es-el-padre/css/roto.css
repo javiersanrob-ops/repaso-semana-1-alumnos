@@ -1,0 +1,93 @@
+/* E1 · Paso roto
+   Este CSS tiene 2 errores. Los dos son el MISMO error: el flex está en la caja equivocada.
+
+   Síntoma 1: las tarjetas salen una debajo de la otra, y dentro de cada tarjeta
+              la foto quedó al lado del texto.
+   Síntoma 2: el precio y el botón salen uno debajo del otro.
+
+   No lo reescribas desde cero: mueve lo que esté mal a la caja correcta
+   y escribe al lado un comentario CSS con esta frase:
+   ARREGLO 1: lo moví de ______ a ______ porque ______
+*/
+
+
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333333;
+}
+
+img{
+    max-width: 100%;
+}
+
+a{
+    color: cornflowerblue;
+    text-decoration: none;
+}
+
+h2{
+    font-size: 2rem;
+    margin: 0;
+}
+
+.ofertas{
+    width: 80%;
+    margin: 2rem auto;
+}
+
+.titulo-ofertas{
+    margin-bottom: 1rem;
+}
+
+.tarjetas{
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    /* ARREGLO 1: lo moví de .tarjeta a .tarjetas porque las tarjetas
+       son las hijas que este padre tiene que colocar en fila. */
+}
+
+.tarjeta{
+    width: 30%;
+    border: solid 2px #c3c3c3;
+    border-radius: 20px;
+}
+
+.tarjeta img{
+    width: 100%;
+    border-radius: 18px 18px 0px 0px;
+}
+
+.contenido{
+    padding: 1rem;
+}
+
+.contenido h3{
+    margin: 0 0 1rem 0;
+}
+
+.pie-tarjeta{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* ARREGLO 2: lo moví de los elementos p y button a .pie-tarjeta
+       porque esa caja es la madre y debe ordenar a sus dos hijos. */
+}
+
+.pie-tarjeta p{
+    margin: 0;
+}
+
+.precio{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.tarjeta button{
+    background-color: white;
+    padding: 8px 16px;
+    border: 2px solid #c3c3c3;
+    border-radius: 50px;
+    font-size: 1rem;
+}

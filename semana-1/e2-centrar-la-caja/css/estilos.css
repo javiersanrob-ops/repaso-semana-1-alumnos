@@ -1,0 +1,117 @@
+/* E2 · Centrar la caja correcta
+   La "decoración" ya está hecha.
+   Tu trabajo va en las zonas marcadas con PRUEBA y PASO, al final del archivo. */
+
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333333;
+}
+
+img{
+    max-width: 100%;
+}
+
+.cabecera{
+    background-color: #ffcc00;
+    padding: 1rem 2rem;
+}
+
+.cabecera h1{
+    margin: 0;
+    font-size: 2rem;
+}
+
+.ofertas{
+    outline: 3px dashed red; /* para VER la caja .ofertas: no lo borres hasta el final */
+}
+
+.aviso{
+    width: 100%;
+    padding: 20px;
+    border: 2px solid #ffcc00;
+    background-color: #fff6cc;
+}
+
+.tarjetas{
+    display: flex;
+    gap: 1rem;
+}
+
+.tarjeta{
+    border: solid 2px #c3c3c3;
+    border-radius: 20px;
+}
+
+.tarjeta img{
+    width: 100%;
+    border-radius: 18px 18px 0px 0px;
+}
+
+.contenido{
+    padding: 1rem;
+}
+
+.contenido h3{
+    margin: 0;
+}
+
+.precio{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.acciones{
+    margin: 2rem 0;
+}
+
+.boton{
+    background-color: #ffcc00;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+}
+
+.pie{
+    background-color: #333333;
+    color: white;
+    padding: 1rem 2rem;
+}
+
+
+/* =====================================================================
+   PRUEBAS A, B, C y D
+   Antes de cada prueba, escribe tu predicción en predicciones.txt.
+   Después copia el código de la prueba aquí, guarda y mira el navegador.
+   Cuando termines una prueba, coméntala (enciérrala entre barra-asterisco
+   y asterisco-barra) para que no se mezcle con la siguiente.
+   ===================================================================== */
+
+
+
+/* ===== PASO 1: centrar el contenido de la página ===== */
+.ofertas{
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* ===== PASO 2: centrar el botón ===== */
+.acciones{
+    display: flex;
+    justify-content: center;
+}
+
+/* ===== PASO 3: el aviso que se sale (box-sizing) ===== */
+*{
+    box-sizing: border-box;
+}
+
+/* ===== AMPLIACIÓN: centrar la imagen del banner ===== */
+.banner{
+    display: block;
+    width: 60%;
+    margin: 2rem auto;
+}
+
+

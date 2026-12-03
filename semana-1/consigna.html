@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Repaso semana 1: Flexbox, centrado y HTML nuevo</title>
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* La flecha gira cuando el bloque está abierto (Bootstrap cambia aria-expanded) */
+        .btn-desplegar .flecha { display: inline-block; transition: transform .35s ease; }
+        .btn-desplegar[aria-expanded="true"] .flecha { transform: rotate(180deg); }
+        /* Transición de altura un poco más suave que la de Bootstrap (.35s) */
+        .collapsing { transition: height .45s ease; }
+        /* Boceto de cajas del E3 */
+        .boceto div { border: 2px dashed var(--bs-secondary); border-radius: .4rem; padding: .4rem .6rem; font-family: var(--bs-font-monospace); font-size: .8rem; }
+    </style>
+</head>
+<body class="bg-light">
+<!-- CONTENIDO PARA MOODLE: copiar desde aquí -->
+<div class="container py-4" style="max-width: 920px;">
+
+    <!-- Encabezado -->
+    <header class="p-4 mb-4 bg-dark text-white rounded-3 shadow-sm">
+        <span class="badge bg-warning text-dark mb-2">Lenguaje de Marcas</span>
+        <h1 class="display-6 fw-bold mb-2">Repaso semana 1: la caja correcta</h1>
+        <p class="lead mb-3">Casi todos los errores de CSS que vimos tienen la misma raíz: <strong>escribir la regla en la caja equivocada</strong>. Esta semana practicas a elegir la caja antes de escribir, y sumas el HTML que falta para el examen: estructura, tablas y formularios.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <span class="badge rounded-pill text-bg-light">⏱ 3 horas · 6 ejercicios</span>
+            <span class="badge rounded-pill text-bg-light">✈️ Todo sobre Vueling</span>
+            <span class="badge rounded-pill text-bg-light">🛠 Inspector (F12) siempre abierto</span>
+        </div>
+    </header>
+
+    <!-- Ficha del trabajo práctico -->
+    <section id="ficha" class="card shadow-sm mb-4">
+        <div class="card-header bg-white">
+            <h2 class="h5 mb-0">📋 Ficha del trabajo práctico</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive mb-3">
+                <table class="table table-sm table-bordered align-middle mb-0">
+                    <tbody>
+                        <tr><th class="table-light" style="width: 30%;">Ciclo / Curso</th><td>1.º DAW, 1.º DAM, 1.º ASIR y 2.º SMR</td></tr>
+                        <tr><th class="table-light">Módulo</th><td>Lenguaje de Marcas y Sistemas de Gestión de Información (en SMR2: Aplicaciones Web)</td></tr>
+                        <tr><th class="table-light">Unidad</th><td>Repaso para el examen: HTML y CSS. Semana 1 de 2</td></tr>
+                        <tr><th class="table-light">Modalidad</th><td>Individual, en el aula. 2 ejercicios por hora</td></tr>
+                        <tr><th class="table-light">Entrega</th><td>Tarea de Moodle, al final de la tercera hora</td></tr>
+                        <tr><th class="table-light">Material</th><td>Esta consigna y una carpeta por ejercicio (<code>e1-…</code> a <code>e6-…</code>). Apuntes para estudiar en casa: <code>apuntes/apuntes.html</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="h6 fw-bold">Objetivo general</h3>
+            <p>Que el alumnado sea capaz de <strong>identificar la caja sobre la que tiene que actuar</strong> cada regla CSS (padre o hijo, bloque o en línea) y de escribir desde cero el HTML de una página con estructura semántica, una tabla y un formulario.</p>
+
+            <h3 class="h6 fw-bold">Objetivos específicos</h3>
+            <ul>
+                <li>Dibujar el árbol de cajas de un HTML y nombrar el padre y los hijos de cada elemento.</li>
+                <li>Aplicar <code>display: flex</code> en el padre para ordenar a los hijos, y usar <code>flex-wrap</code> para que pasen a otra fila.</li>
+                <li>Centrar una caja con <code>width</code> o <code>max-width</code> y <code>margin: 0 auto</code>, eligiendo el elemento correcto, y explicar por qué no funciona en elementos en línea.</li>
+                <li>Controlar el tamaño real de una caja con <code>box-sizing</code>.</li>
+                <li>Estructurar una página con <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>figure</code> y <code>footer</code>, con enlaces internos, de correo y de teléfono.</li>
+                <li>Construir una tabla de datos y un formulario accesible (<code>label</code> con <code>for</code>, <code>id</code> y <code>name</code>).</li>
+                <li>Dar estilo a un formulario y a sus botones, incluido el estado <code>:hover</code>.</li>
+            </ul>
+
+            <h3 class="h6 fw-bold">Resultados de aprendizaje relacionados</h3>
+            <ul class="mb-0">
+                <li>Reconoce las características de los lenguajes de marcas analizando e interpretando fragmentos de código.</li>
+                <li>Utiliza lenguajes de marcas para la transmisión de información a través de la web, analizando la estructura de los documentos e identificando sus elementos.</li>
+                <li>Aplica hojas de estilo para dar formato y organizar visualmente los documentos web.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Índice -->
+    <nav class="nav nav-pills flex-wrap gap-2 mb-4">
+        <a class="nav-link border" href="#ficha">📋 Ficha</a>
+        <a class="nav-link active" href="#ayuda">💡 Ayuda rápida</a>
+        <a class="nav-link border" href="#como">Antes de empezar</a>
+        <a class="nav-link border" href="#hora-1">Hora 1: E1 · E2</a>
+        <a class="nav-link border" href="#hora-2">Hora 2: E3 · E4</a>
+        <a class="nav-link border" href="#hora-3">Hora 3: E5 · E6</a>
+        <a class="nav-link border" href="#entrega">Entrega</a>
+        <a class="nav-link border" href="#evaluacion">📊 Evaluación</a>
+    </nav>
+
+    <!-- Ayuda rápida -->
+    <section id="ayuda" class="card border-primary shadow-sm mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h2 class="h5 mb-0">💡 Ayuda rápida: tenla a mano mientras trabajas</h2>
+            <button class="btn btn-sm btn-light btn-desplegar" type="button" data-bs-toggle="collapse" data-bs-target="#ayuda-contenido" aria-expanded="false" aria-controls="ayuda-contenido">Ver ayuda <span class="flecha">▾</span></button>
+        </div>
+        <div id="ayuda-contenido" class="collapse">
+            <div class="card-body">
+
+                <h3 class="h6 fw-bold text-primary">Flexbox: ¿en qué caja va cada propiedad?</h3>
+                <div class="table-responsive mb-4">
+                    <table class="table table-sm table-striped table-bordered align-middle mb-0">
+                        <thead class="table-primary">
+                            <tr><th>Quiero…</th><th>Propiedad</th><th>Va en…</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Que los hijos se pongan uno al lado del otro</td><td><code>display: flex</code></td><td><strong>el PADRE</strong></td></tr>
+                            <tr><td>Espacio entre los hijos</td><td><code>gap</code></td><td><strong>el PADRE</strong></td></tr>
+                            <tr><td>Que los hijos que no entran bajen a otra fila</td><td><code>flex-wrap: wrap</code> <span class="badge text-bg-warning">nuevo</span></td><td><strong>el PADRE</strong></td></tr>
+                            <tr><td>Repartir los hijos a lo largo de la fila (izquierda, centro, separados)</td><td><code>justify-content</code></td><td><strong>el PADRE</strong></td></tr>
+                            <tr><td>Alinear los hijos en vertical</td><td><code>align-items</code></td><td><strong>el PADRE</strong></td></tr>
+                            <tr><td>Los hijos uno debajo del otro</td><td><code>flex-direction: column</code></td><td><strong>el PADRE</strong></td></tr>
+                            <tr><td>El ancho de cada uno</td><td><code>width</code></td><td><strong>cada HIJO</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-primary">Centrar una caja: 3 preguntas</h3>
+                        <ol class="small mb-0">
+                            <li><strong>¿Qué caja</strong> quiero centrar? Señálala en el inspector.</li>
+                            <li><strong>¿Es de bloque?</strong> (<code>div</code>, <code>section</code>, <code>p</code>, <code>h1</code>–<code>h3</code>, <code>ul</code>, <code>form</code>, <code>table</code>). Si es en línea (<code>a</code>, <code>span</code>, <code>img</code>, <code>button</code>, <code>input</code>), <code>margin: auto</code> no la mueve.</li>
+                            <li><strong>¿Es más estrecha que su padre?</strong> Si no tiene <code>width</code> o <code>max-width</code>, ya ocupa todo el ancho y no sobra espacio para repartir.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-primary">Ver las cajas</h3>
+                        <ul class="small mb-0">
+                            <li>Añade <code>outline: 2px solid red;</code> al padre y <code>outline: 2px dashed blue;</code> a los hijos. <code>outline</code> no ocupa lugar: no mueve nada.</li>
+                            <li>En el inspector (F12), pasa el ratón por cada etiqueta: se pinta su caja. Azul = contenido, verde = padding, naranja = margin.</li>
+                            <li>Al lado de un elemento con flex, el inspector muestra la etiqueta <code>flex</code>. Si aparece en la caja equivocada, ya has encontrado el error.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="h6 fw-bold text-primary">HTML nuevo de esta semana</h3>
+                <div class="table-responsive mb-4">
+                    <table class="table table-sm table-striped table-bordered align-middle mb-0">
+                        <thead class="table-primary">
+                            <tr><th>Etiqueta o atributo</th><th>Para qué sirve</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>main</code></td><td>El contenido principal de la página. Uno solo por página.</td></tr>
+                            <tr><td><code>article</code></td><td>Un bloque que tiene sentido solo (una oferta, una noticia).</td></tr>
+                            <tr><td><code>aside</code></td><td>Contenido lateral, relacionado pero no principal (un consejo, publicidad).</td></tr>
+                            <tr><td><code>figure</code> + <code>figcaption</code></td><td>Una imagen con su pie de foto.</td></tr>
+                            <tr><td><code>href="#ofertas"</code></td><td>Enlace que baja al elemento con <code>id="ofertas"</code> de la misma página.</td></tr>
+                            <tr><td><code>href="mailto:…"</code> / <code>href="tel:…"</code></td><td>Enlace que abre el correo / que llama por teléfono.</td></tr>
+                            <tr><td><code>target="_blank"</code></td><td>Abre el enlace en una pestaña nueva.</td></tr>
+                            <tr><td><code>table</code>, <code>caption</code>, <code>thead</code>, <code>tbody</code>, <code>tr</code>, <code>th</code>, <code>td</code></td><td>Tabla, título de la tabla, zona de cabecera, zona de datos, fila, celda de cabecera, celda de datos.</td></tr>
+                            <tr><td><code>label for="x"</code> + <code>input id="x"</code></td><td>Une el texto con su campo: al hacer clic en el texto, se activa el campo.</td></tr>
+                            <tr><td><code>name</code></td><td>El nombre con el que se envía el dato. Sin <code>name</code>, el dato no se envía.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert alert-danger mb-0">
+                    <h3 class="h6 fw-bold">🐞 Si algo no funciona</h3>
+                    <ol class="small mb-0 ps-3">
+                        <li>¿El CSS está enlazado? Pon <code>background-color: red;</code> en <code>body</code>: si no cambia, revisa el <code>href</code> del <code>&lt;link&gt;</code>.</li>
+                        <li>¿El selector coincide con el HTML? Un punto que falta, una mayúscula o un guion distinto y la regla no se aplica.</li>
+                        <li>¿Falta un <code>;</code> o una <code>}</code>? Todo lo que viene después se rompe.</li>
+                        <li>En el inspector (F12), elige el elemento: si tu regla aparece <s>tachada</s>, otra regla le gana.</li>
+                        <li>¿Estás en la caja correcta? Pon los <code>outline</code> y mira quién es el padre.</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Antes de empezar -->
+    <section id="como" class="mb-4">
+        <h2 class="h3 border-bottom border-warning border-3 pb-2 mb-3">Antes de empezar</h2>
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <div class="card h-100 text-center shadow-sm">
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-dark fs-6 mb-2">1</span>
+                        <p class="card-text mb-0"><strong>Lee el paso</strong> completo antes de escribir.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center shadow-sm">
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-dark fs-6 mb-2">2</span>
+                        <p class="card-text mb-0"><strong>Hazlo</strong> y guarda (Ctrl + S).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center shadow-sm">
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-dark fs-6 mb-2">3</span>
+                        <p class="card-text mb-0"><strong>Recarga el navegador</strong> y revisa el ✅ <strong>Comprueba</strong>. Si no se cumple, no sigas: arréglalo primero.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="h5 mt-4">Las imágenes</h3>
+        <ul class="list-group mb-3">
+            <li class="list-group-item">Las imágenes ya vienen incluidas: cada ejercicio que las usa (E1, E2 y E3) trae su carpeta <code>img/</code> con las fotos. No tienes que descargar nada.</li>
+            <li class="list-group-item">El <code>README.txt</code> de cada carpeta <code>img/</code> dice qué foto es cada archivo. En el <code>src</code> usa el nombre <strong>exacto</strong> (minúsculas, sin tildes, con guiones, extensión <code>.webp</code>).</li>
+            <li class="list-group-item">Si una imagen no se ve, revisa el <code>src</code>: en su lugar aparece el texto del <code>alt</code>.</li>
+        </ul>
+
+        <h3 class="h5 mt-4">Las carpetas</h3>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                    <tr><th>Carpeta</th><th>Qué trae</th><th>Qué haces tú</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>e1-quien-es-el-padre</code></td><td>HTML hecho, <code>arbol.txt</code>, <code>roto.html</code></td><td>Completas el árbol y escribes CSS</td></tr>
+                    <tr><td><code>e2-centrar-la-caja</code></td><td>HTML hecho, <code>predicciones.txt</code></td><td>Predices, pruebas y escribes CSS</td></tr>
+                    <tr><td><code>e3-estructura-semantica</code></td><td>Un esqueleto casi vacío</td><td>Escribes el HTML desde cero</td></tr>
+                    <tr><td><code>e4-tabla-de-vuelos</code></td><td>El <code>head</code> y un CSS vacío</td><td>Escribes la tabla y su CSS</td></tr>
+                    <tr><td><code>e5-formulario</code></td><td>El <code>head</code></td><td>Escribes el formulario</td></tr>
+                    <tr><td><code>e6-estilo-formulario</code></td><td>Un formulario hecho</td><td>Escribes el CSS</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="mb-0">
+            <span class="badge bg-info text-dark">Ampliación (no obligatoria para SMR2)</span>
+            Los pasos con esta etiqueta son obligatorios para DAW1, DAM1 y ASIR1. En SMR2 son optativos: si los haces, suman.
+        </p>
+    </section>
+
+    <!-- ===================== HORA 1 ===================== -->
+    <section id="hora-1" class="mb-4">
+        <h2 class="h3 border-bottom border-warning border-3 pb-2 mb-3">Hora 1: la caja correcta en CSS</h2>
+
+        <!-- E1 -->
+        <div id="e1" class="card shadow-sm mb-4">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <strong>E1 · ¿Quién es el padre?</strong>
+                <span><span class="badge bg-primary">Refuerzo CSS</span> <span class="badge bg-secondary">⏱ 25 min</span></span>
+            </div>
+            <div class="card-body">
+                <p>Carpeta <code>e1-quien-es-el-padre</code>. Son las tarjetas de "OFERTAS DESDE" que ya hiciste en clase, ahora con <strong>6 destinos</strong>. El HTML está hecho: no lo toques. Vas a escribir CSS en <code>css/estilos.css</code>, pero <strong>antes</strong> tienes que saber quién es el padre de quién.</p>
+                <div class="alert alert-warning py-2">
+                    <strong>La idea clave:</strong> <code>display: flex</code> no se le pone a la caja que quieres mover. Se le pone a su <strong>padre</strong>, y el padre ordena a sus <strong>hijos</strong> (solo a los hijos, no a los nietos).
+                </div>
+
+                <div class="list-group shadow-sm mb-3">
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">1</span> Dibuja el árbol de cajas <small class="text-body-secondary">(5 min, sin CSS)</small></h3>
+                        <p class="mb-2">Abre <code>index.html</code> en el editor y <code>arbol.txt</code> al lado. Completa los huecos del árbol y responde las 6 preguntas.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> en tu árbol, <code>div.tarjeta</code> aparece 6 veces, todas al mismo nivel y debajo de la misma caja.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">2</span> Haz visibles las cajas</h3>
+                        <p class="mb-2">En la zona PASO 2 del CSS, pon un <code>outline</code> rojo continuo al padre de las tarjetas y un <code>outline</code> azul punteado a cada tarjeta.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> ves <strong>una</strong> caja roja grande que envuelve a <strong>seis</strong> cajas azules, una debajo de la otra.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">3</span> Las tarjetas en fila</h3>
+                        <p class="mb-2">Pon las 6 tarjetas una al lado de la otra, con <code>1rem</code> de espacio entre ellas. Escríbelo en la caja que respondiste en la pregunta 4.</p>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> las 6 tarjetas quedan en <strong>una sola fila</strong>, bastante apretadas. En el inspector, la etiqueta <code>flex</code> aparece al lado de la caja roja, no de las azules.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista: si las tarjetas siguen una debajo de la otra, pero la foto de cada tarjeta se ha puesto al lado de su texto, has puesto el flex un nivel más abajo de lo que tocaba.</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">4</span> Que bajen a otra fila <span class="badge text-bg-warning">nuevo: flex-wrap</span></h3>
+                        <p class="mb-2">Queremos <strong>3 tarjetas por fila</strong>. Dale a cada tarjeta un ancho de <code>30%</code>. Recarga y mira qué pasa. Después añade <code>flex-wrap: wrap;</code> en la caja que corresponde.</p>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> quedan <strong>2 filas de 3 tarjetas</strong>. Si quitas el <code>flex-wrap</code>, vuelven a apretarse las 6 en una fila.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista: el <code>width</code> es de cada <strong>hijo</strong> (cuánto mide cada tarjeta). El <code>flex-wrap</code> es del <strong>padre</strong> (él decide si hay segunda fila). Sin <code>flex-wrap</code>, el padre prefiere encoger a sus hijos antes que pasarlos abajo.</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">5</span> Precio y botón en la misma línea</h3>
+                        <p class="mb-2">Dentro de cada tarjeta, el precio tiene que quedar a la izquierda y el botón "Reservar" a la derecha, en la misma línea y centrados en vertical. Mira tu respuesta a la pregunta 5: ¿quién es el padre del <code>p</code> y del <code>button</code>?</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> en las 6 tarjetas, "Desde 13 €" está a la izquierda, "Reservar" pegado al borde derecho, y los dos a la misma altura.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">6</span> El paso roto <small class="text-body-secondary">(<code>roto.html</code> + <code>css/roto.css</code>)</small></h3>
+                        <p class="mb-2">Alguien hizo este mismo ejercicio y le salió mal. Abre <code>roto.html</code> en el navegador. Tiene dos síntomas:</p>
+                        <ul class="mb-2">
+                            <li>Las tarjetas salen una debajo de la otra, y dentro de cada tarjeta la foto quedó al lado del texto.</li>
+                            <li>El precio y el botón salen uno debajo del otro.</li>
+                        </ul>
+                        <p class="mb-2">Arregla <code>css/roto.css</code> <strong>moviendo</strong> lo que está mal a la caja correcta (no lo reescribas desde cero). Al lado de cada arreglo, escribe un comentario con esta frase completa: <code>ARREGLO 1: lo moví de ______ a ______ porque ______</code>.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> <code>roto.html</code> se ve igual que tu <code>index.html</code>, y hay dos comentarios <code>ARREGLO</code> con su porqué.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge bg-info text-dark me-1">Ampliación (no obligatoria para SMR2)</span> Título y "Ver todas"</h3>
+                        <p class="mb-2">En <code>index.html</code>, el título "OFERTAS DESDE" tiene que quedar a la izquierda y el enlace "Ver todas" a la derecha, en la misma línea y alineados en vertical. Primero, busca en tu árbol quién es su padre.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> el título y el enlace están en la misma línea, uno en cada punta de la caja roja.</p>
+                    </div>
+                </div>
+                <p class="small text-body-secondary mb-0">Cuando termines, puedes borrar o comentar los <code>outline</code> del paso 2.</p>
+            </div>
+        </div>
+
+        <!-- E2 -->
+        <div id="e2" class="card shadow-sm mb-4">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <strong>E2 · Centrar la caja correcta</strong>
+                <span><span class="badge bg-primary">Refuerzo CSS</span> <span class="badge bg-secondary">⏱ 25 min</span></span>
+            </div>
+            <div class="card-body">
+                <p>Carpeta <code>e2-centrar-la-caja</code>. Ya sabes que para centrar una caja se usa un ancho y <code>margin: 0 auto</code>. Lo difícil es <strong>a qué caja</strong> se lo pones. En este ejercicio primero predices, después pruebas.</p>
+                <div class="alert alert-warning py-2">
+                    <strong>La idea clave:</strong> <code>margin: 0 auto</code> reparte el espacio que <strong>sobra</strong> a los lados de una caja <strong>de bloque</strong>. Si la caja no tiene un ancho menor que su padre, no sobra nada. Si la caja es en línea, el <code>auto</code> no hace nada.
+                </div>
+
+                <div class="list-group shadow-sm mb-3">
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">0</span> Predecir y probar <small class="text-body-secondary">(10 min)</small></h3>
+                        <p class="mb-2">Abre <code>predicciones.txt</code>. Tiene 4 pruebas (A, B, C y D). Para cada una:</p>
+                        <ol class="mb-2">
+                            <li>Escribe en <strong>PREDIGO</strong> qué crees que va a pasar. Sin probar.</li>
+                            <li>Copia el código de la prueba en la zona PRUEBAS del CSS, guarda y recarga.</li>
+                            <li>Escribe en <strong>PASÓ</strong> lo que pasó, y en <strong>POR QUÉ</strong> la explicación.</li>
+                            <li>Comenta esa prueba antes de pasar a la siguiente.</li>
+                        </ol>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> las 4 pruebas tienen las tres líneas completas. Fíjate en la línea roja punteada: es la caja <code>.ofertas</code>.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista para el POR QUÉ: usa las 3 preguntas de la Ayuda rápida (¿qué caja?, ¿es de bloque?, ¿es más estrecha que su padre?). En la prueba B, mira dónde quedó la <strong>caja</strong> azul y dónde quedó el <strong>texto</strong>: no es lo mismo.</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">1</span> Centrar el contenido de la página</h3>
+                        <p class="mb-2">Queremos que el contenido de las ofertas ocupe el <code>80%</code> del ancho, centrado, pero que la <strong>cabecera amarilla y el pie gris sigan ocupando todo el ancho</strong> de la ventana. Después de las 4 pruebas, ya sabes cuál es la caja.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> la línea roja queda centrada, con el mismo espacio a izquierda y derecha. La cabecera y el pie van de borde a borde.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">2</span> Centrar el botón</h3>
+                        <p class="mb-2">El botón "Ver todas las ofertas" tiene que quedar centrado. En la prueba C viste que al botón no le sirve <code>margin: 0 auto</code>. Resuélvelo desde su <strong>padre</strong>, con lo que practicaste en el E1.</p>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> el botón está en el medio de la línea roja.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista: ¿quién es el padre del botón? Si el padre es flex, ¿qué propiedad reparte a sus hijos a lo largo de la fila?</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">3</span> El aviso que se sale <span class="badge text-bg-warning">nuevo: box-sizing</span></h3>
+                        <p class="mb-2">Mira el aviso amarillo: tiene <code>width: 100%</code>, pero se sale de la línea roja por la derecha. Responde la cuenta del final de <code>predicciones.txt</code>. Después añade al principio de la zona PASO 3 una regla para <strong>todos</strong> los elementos (<code>*</code>) con <code>box-sizing: border-box;</code>.</p>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> el aviso termina justo en la línea roja. En el inspector, el ancho del aviso es igual al de <code>.ofertas</code>.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista: sin <code>box-sizing</code>, el <code>width</code> mide solo el contenido, y el padding y el borde se suman <strong>por fuera</strong>. Con <code>border-box</code>, el <code>width</code> ya incluye el padding y el borde.</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge bg-info text-dark me-1">Ampliación (no obligatoria para SMR2)</span> Centrar la imagen del banner</h3>
+                        <p class="mb-2">La imagen del banner (<code>.banner</code>) tiene que medir el <code>60%</code> del ancho de las ofertas y quedar centrada, con <code>2rem</code> de margen arriba y abajo. Una <code>img</code> es en línea: primero tienes que convertirla en bloque.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> la imagen está en el medio de la línea roja. Si cambias el 60% por 40%, sigue centrada.</p>
+                    </div>
+                </div>
+                <p class="small text-body-secondary mb-0">Si necesitas que el contenido no pase de cierto ancho en pantallas grandes, cambia <code>width</code> por <code>max-width</code> (por ejemplo, <code>max-width: 1000px</code>): se centra igual, y en pantallas pequeñas ocupa lo que haya.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== HORA 2 ===================== -->
+    <section id="hora-2" class="mb-4">
+        <h2 class="h3 border-bottom border-warning border-3 pb-2 mb-3">Hora 2: HTML nuevo</h2>
+
+        <!-- E3 -->
+        <div id="e3" class="card shadow-sm mb-4">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <strong>E3 · Estructura semántica</strong>
+                <span><span class="badge bg-success">HTML nuevo</span> <span class="badge bg-secondary">⏱ 25 min</span></span>
+            </div>
+            <div class="card-body">
+                <p>Carpeta <code>e3-estructura-semantica</code>. En el examen vas a construir una página desde cero, así que aquí empiezas casi de cero. Esta es la página que tienes que lograr (el boceto muestra las <strong>cajas</strong>, no cómo se ve):</p>
+
+                <div class="boceto bg-white mb-3">
+                    <div class="mb-2">header id="inicio"
+                        <div class="d-flex flex-wrap justify-content-between gap-2 mt-1 border-0 p-0">
+                            <div>h1.logo: "vueling"</div>
+                            <div>nav &gt; ul: Ofertas · Consejos · Contacto</div>
+                        </div>
+                    </div>
+                    <div class="mb-2">main
+                        <div class="d-flex flex-wrap gap-2 mt-1 border-0 p-0">
+                            <div class="flex-grow-1">section id="ofertas": h2 "Ofertas de la semana"
+                                <div class="d-flex flex-wrap gap-2 mt-1 border-0 p-0">
+                                    <div>article: figure (img + figcaption) · h3 · p</div>
+                                    <div>article</div>
+                                    <div>article</div>
+                                </div>
+                            </div>
+                            <div>aside id="consejos": h2 · p</div>
+                        </div>
+                    </div>
+                    <div>footer id="contacto": h2 · p (email) · p (teléfono) · p (web oficial) · p (volver arriba)</div>
+                </div>
+
+                <div class="list-group shadow-sm mb-3">
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">1</span> El head</h3>
+                        <p class="mb-2">Indica que la página está en español. Añade un título de pestaña con sentido (por ejemplo "Vueling · Ofertas de la semana") y una <code>meta</code> de descripción de una frase, la que mostraría Google debajo del título.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> la pestaña del navegador muestra tu título. En el inspector, la etiqueta <code>&lt;html&gt;</code> tiene <code>lang="es"</code>.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">2</span> Cabecera y menú</h3>
+                        <p class="mb-2">Un <code>header</code> con <code>id="inicio"</code> que contiene el logo (el título principal de la página, con clase <code>logo</code> y el texto "vueling") y un <code>nav</code> con una lista de 3 enlaces: "Ofertas", "Consejos" y "Contacto". Cada enlace baja a su parte de la página (mira los <code>id</code> del boceto).</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> al pasar el ratón por "Contacto", abajo a la izquierda del navegador se ve una dirección que termina en <code>#contacto</code>.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">3</span> El contenido principal</h3>
+                        <p class="mb-2">Un <code>main</code> con dos cosas dentro:</p>
+                        <ul class="mb-2">
+                            <li>Una <code>section</code> con <code>id="ofertas"</code>, un título "Ofertas de la semana" y <strong>3 ofertas</strong>: Palma, Ibiza y Tenerife. Cada oferta es un <code>article</code> con la foto y su pie de foto (<code>figure</code> + <code>figcaption</code>), el nombre del destino como título y un párrafo con el precio (13 €, 19 € y 39 €).</li>
+                            <li>Un <code>aside</code> con <code>id="consejos"</code>, con un título "Consejo de viaje" y un párrafo: "Haz el check-in online y ahorra tiempo en el aeropuerto."</li>
+                        </ul>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> se ven las 3 fotos (o su <code>alt</code>), cada una con su texto debajo. En el inspector, los 3 <code>article</code> están dentro de la <code>section</code>, y la <code>section</code> y el <code>aside</code> están dentro del <code>main</code>.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista: haz el primer <code>article</code> completo, compruébalo, y solo después cópialo dos veces y cambia los datos. Los títulos: el logo es el único <code>h1</code>, las secciones llevan <code>h2</code> y las ofertas <code>h3</code>.</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">4</span> El pie con enlaces de contacto</h3>
+                        <p class="mb-2">Un <code>footer</code> con <code>id="contacto"</code>, un título "Contacto" y 4 párrafos, cada uno con un enlace:</p>
+                        <ul class="mb-2">
+                            <li>Un email que, al hacer clic, abre el programa de correo: <code>reservas@vueling-ejemplo.com</code>.</li>
+                            <li>Un teléfono que, en el móvil, llama al hacer clic: <code>+34 930 000 000</code>.</li>
+                            <li>"Web oficial de Vueling", que lleva a vueling.com <strong>en una pestaña nueva</strong>.</li>
+                            <li>"Volver arriba", que sube al principio de la página.</li>
+                        </ul>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> al pasar el ratón, el email muestra <code>mailto:</code>, el teléfono muestra <code>tel:</code>. "Volver arriba" te sube a la cabecera. Los 3 enlaces del menú bajan a su sitio (estrecha la ventana si la página es corta).</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge bg-info text-dark me-1">Ampliación (no obligatoria para SMR2)</span> Un poco de flex</h3>
+                        <p class="mb-2">Enlaza <code>css/estilos.css</code> y, usando lo del E1: el logo a la izquierda y el menú a la derecha; los enlaces del menú en fila, sin viñetas; las ofertas y el consejo uno al lado del otro. Antes de cada regla, pregúntate quién es el padre.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> la cabecera es una sola línea y el consejo queda a la derecha de las ofertas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- E4 -->
+        <div id="e4" class="card shadow-sm mb-4">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <strong>E4 · Tabla de vuelos</strong>
+                <span><span class="badge bg-success">HTML nuevo</span> <span class="badge bg-secondary">⏱ 25 min</span></span>
+            </div>
+            <div class="card-body">
+                <p>Carpeta <code>e4-tabla-de-vuelos</code>. Una tabla sirve para <strong>datos en filas y columnas</strong> (horarios, precios, notas), no para maquetar una página. Estos son los datos (inventados para el ejercicio):</p>
+                <pre class="bg-dark text-light p-3 rounded small">Vuelo    Destino          Salida   Llegada   Precio
+VY1234   Palma            07:10    08:15     13 €
+VY2140   Ibiza            09:30    10:30     19 €
+VY3012   Tenerife Norte   11:45    14:20     39 €
+VY1810   Gran Canaria     15:05    17:45     35 €
+VY3590   Menorca          18:20    19:20     17 €</pre>
+
+                <div class="list-group shadow-sm mb-3">
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">1</span> La estructura</h3>
+                        <p class="mb-2">Escribe una tabla con un título propio (<code>caption</code>): "Próximas salidas". La fila de los encabezados va en la zona de cabecera (<code>thead</code>) y sus celdas son de cabecera (<code>th</code>).</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> "Próximas salidas" aparece encima de la tabla y los 5 encabezados salen en negrita.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">2</span> Los datos</h3>
+                        <p class="mb-2">Las 5 filas de vuelos van en la zona de datos (<code>tbody</code>), una fila (<code>tr</code>) por vuelo y una celda (<code>td</code>) por dato.</p>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> se ven 6 filas en total (1 de encabezados + 5 de vuelos), y cada dato está debajo de su encabezado.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista: la tabla se escribe <strong>por filas</strong>, de izquierda a derecha. Haz la primera fila completa y compruébala antes de copiarla.</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">3</span> Bordes simples</h3>
+                        <p class="mb-2">Pon un borde gris de 1px a la tabla y a todas sus celdas. Vas a ver líneas dobles: júntalas en una sola con <code>border-collapse: collapse;</code> (va en la tabla).</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> entre celda y celda hay <strong>una sola línea</strong>, no dos.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">4</span> Espacio y cabecera amarilla</h3>
+                        <p class="mb-2">Todas las celdas con un relleno de <code>0.6rem 1rem</code>. Las celdas de cabecera con fondo amarillo Vueling (<code>#ffcc00</code>).</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> los textos no tocan los bordes y la fila de encabezados es amarilla.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">5</span> Filas alternas</h3>
+                        <p class="mb-2">Para que se lea mejor, la 2.ª y la 4.ª fila de vuelos tienen fondo gris claro (<code>#f2f2f2</code>). Ponles una clase <code>alterna</code> en el HTML y dale estilo a esa clase.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> Ibiza y Gran Canaria tienen fondo gris; las otras, blanco.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">6</span> Centrar la tabla</h3>
+                        <p class="mb-2">La tabla ocupa el <code>80%</code> del ancho y queda centrada. Usa lo del E2. (La tabla se comporta como un bloque, así que aquí <code>margin: 0 auto</code> sí funciona.)</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> hay el mismo espacio a la izquierda y a la derecha de la tabla.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge bg-info text-dark me-1">Ampliación (no obligatoria para SMR2)</span> Precios a la derecha y pie de tabla</h3>
+                        <p class="mb-2">Las celdas de precio, alineadas a la derecha (con una clase <code>precio</code>). Debajo del <code>tbody</code>, un <code>tfoot</code> con una sola celda que ocupa las 5 columnas (<code>colspan</code>) y el texto "Precios por trayecto, con tasas incluidas", centrado.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> los euros quedan alineados en columna a la derecha, y la última fila es una sola celda de lado a lado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== HORA 3 ===================== -->
+    <section id="hora-3" class="mb-4">
+        <h2 class="h3 border-bottom border-warning border-3 pb-2 mb-3">Hora 3: formularios</h2>
+
+        <!-- E5 -->
+        <div id="e5" class="card shadow-sm mb-4">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <strong>E5 · Formulario de búsqueda de vuelos</strong>
+                <span><span class="badge bg-success">HTML nuevo</span> <span class="badge bg-secondary">repaso para DAW1</span> <span class="badge bg-secondary">⏱ 25 min</span></span>
+            </div>
+            <div class="card-body">
+                <p>Carpeta <code>e5-formulario</code>. Vas a hacer el buscador de vuelos. Solo HTML: el estilo viene en el E6.</p>
+                <div class="alert alert-warning py-2">
+                    <strong>La regla de oro de cada campo:</strong> un <code>label</code> con <code>for</code>, y un campo con el <strong>mismo</strong> <code>id</code> y con <code>name</code>. El <code>for</code>/<code>id</code> une el texto con el campo; el <code>name</code> es el nombre con el que se envía el dato.
+                </div>
+
+                <div class="list-group shadow-sm mb-3">
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">1</span> El formulario</h3>
+                        <p class="mb-2">Un <code>form</code> que se envía a la misma página (<code>action</code> vacío) por el método <code>get</code>, para poder ver los datos en la barra de direcciones.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> todavía no se ve nada, pero en el inspector aparece el <code>form</code> debajo del <code>h1</code>.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">2</span> Grupo "Tu viaje"</h3>
+                        <p class="mb-2">Un <code>fieldset</code> con la leyenda "Tu viaje" y estos campos:</p>
+                        <div class="table-responsive mb-2">
+                            <table class="table table-sm table-bordered align-middle mb-0 small">
+                                <thead class="table-light"><tr><th>Texto</th><th>Tipo de campo</th><th>name</th></tr></thead>
+                                <tbody>
+                                    <tr><td>"Ida y vuelta" / "Solo ida"</td><td>2 botones de opción (radio), con <code>value</code> <code>ida-vuelta</code> y <code>solo-ida</code>; "Ida y vuelta" marcado de entrada</td><td><code>tipo-viaje</code></td></tr>
+                                    <tr><td>Origen</td><td>Lista desplegable: Barcelona, Madrid, Sevilla, Valencia, Bilbao</td><td><code>origen</code></td></tr>
+                                    <tr><td>Destino</td><td>Texto, con el ejemplo "Ej.: Palma" escrito en gris</td><td><code>destino</code></td></tr>
+                                    <tr><td>Fecha de ida</td><td>Fecha</td><td><code>ida</code></td></tr>
+                                    <tr><td>Fecha de vuelta</td><td>Fecha</td><td><code>vuelta</code></td></tr>
+                                    <tr><td>Pasajeros</td><td>Número, que empieza en 1</td><td><code>pasajeros</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> al hacer clic en el <strong>texto</strong> "Solo ida", se marca su círculo, y se desmarca "Ida y vuelta" (nunca quedan los dos marcados). Al hacer clic en el texto "Destino", el cursor salta a su campo.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista: los dos radio llevan el <strong>mismo</strong> <code>name</code> (así el navegador sabe que son del mismo grupo) pero distinto <code>id</code> y distinto <code>value</code>.</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">3</span> Grupo "Tus datos"</h3>
+                        <p class="mb-2">Otro <code>fieldset</code>, con la leyenda "Tus datos":</p>
+                        <div class="table-responsive mb-2">
+                            <table class="table table-sm table-bordered align-middle mb-0 small">
+                                <thead class="table-light"><tr><th>Texto</th><th>Tipo de campo</th><th>name</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Nombre</td><td>Texto</td><td><code>nombre</code></td></tr>
+                                    <tr><td>Email</td><td>Email</td><td><code>email</code></td></tr>
+                                    <tr><td>"Quiero recibir ofertas por email"</td><td>Casilla (checkbox)</td><td><code>ofertas</code></td></tr>
+                                    <tr><td>Comentarios</td><td>Texto de varias líneas</td><td><code>comentarios</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> al hacer clic en el texto de la casilla, se marca y se desmarca. El campo de comentarios deja escribir en varias líneas.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">4</span> El botón y la prueba de envío</h3>
+                        <p class="mb-2">Un botón que <strong>envía</strong> el formulario, con el texto "Buscar vuelos". Completa algunos datos y haz clic.</p>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> la barra de direcciones muestra algo como <code>index.html?tipo-viaje=ida-vuelta&amp;origen=Barcelona&amp;destino=Palma…</code> con <strong>todos</strong> los <code>name</code> de la tabla. Si escribes un email sin <code>@</code>, el navegador no te deja enviar.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista: si un dato no aparece en la dirección, a ese campo le falta el <code>name</code>. La casilla solo aparece si está marcada.</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge bg-info text-dark me-1">Ampliación (no obligatoria para SMR2)</span> Que el navegador controle los datos</h3>
+                        <p class="mb-2">Sin escribir JavaScript: destino, nombre y email son obligatorios; los pasajeros van de 1 a 9; el email tiene un texto de ejemplo en gris.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> si dejas el nombre vacío o pones 15 pasajeros, el navegador muestra un aviso y no envía.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- E6 -->
+        <div id="e6" class="card shadow-sm mb-4">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <strong>E6 · Dar estilo al formulario</strong>
+                <span><span class="badge bg-primary">CSS nuevo</span> <span class="badge bg-secondary">⏱ 25 min</span></span>
+            </div>
+            <div class="card-body">
+                <p>Carpeta <code>e6-estilo-formulario</code>. Para que todos empiecen igual, el HTML ya está hecho: es el formulario de <strong>check-in online</strong>. Ábrelo primero en el editor y fíjate en las clases: <code>.formulario</code>, <code>.fila</code>, <code>.campo</code>, <code>.opcion</code>, <code>.acciones</code>. Vas a necesitar saber quién es padre de quién.</p>
+
+                <div class="list-group shadow-sm mb-3">
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">1</span> La tarjeta del formulario, centrada</h3>
+                        <p class="mb-2">El formulario es una tarjeta blanca de <strong>como máximo 600px</strong> de ancho, centrada, con <code>2rem</code> de margen arriba, relleno de <code>2rem</code>, borde redondeado y un borde gris fino. Que el padding no la agrande: usa <code>box-sizing</code> como en el E2.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> la tarjeta blanca está en el medio de la página y la cabecera amarilla sigue de borde a borde. En el inspector, la tarjeta mide <strong>600px</strong> de ancho en total, no 666px. Si estrechas la ventana, la tarjeta se encoge con ella.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">2</span> Cada label encima de su campo</h3>
+                        <p class="mb-2">Ahora el texto y el campo están en la misma línea. Haz que en cada <code>.campo</code> el label quede <strong>arriba</strong> y el campo <strong>abajo</strong>, separados <code>0.3rem</code>.</p>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> los 4 labels están encima de su campo, y cada campo se estira hasta el ancho de su <code>.campo</code>.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista: ¿quién es el padre del <code>label</code> y del <code>input</code>? Un flex no tiene por qué ser una fila: también puede ser una columna.</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">3</span> Dos campos por fila</h3>
+                        <p class="mb-2">Cada <code>.fila</code> pone sus dos campos uno al lado del otro, con <code>1rem</code> de espacio y <code>1rem</code> de margen abajo. Cada campo mide la mitad.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> "Código de reserva" y "Primer apellido" están en la misma fila y miden lo mismo; "Email" y "Preferencia de asiento", en la fila de abajo.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">4</span> Campos más cómodos</h3>
+                        <p class="mb-2">Los <code>input</code> y el <code>select</code> que están dentro de cada <code>.campo</code> (no la casilla): relleno de <code>0.6rem</code>, borde gris de 2px, esquinas redondeadas de 8px y letra de <code>1rem</code>.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> los 4 campos tienen el mismo borde redondeado y el texto no toca el borde. La casilla no cambió.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">5</span> El botón y su :hover <span class="badge text-bg-warning">nuevo: :hover</span></h3>
+                        <p class="mb-2">El botón: fondo amarillo Vueling (<code>#ffcc00</code>), sin borde, muy redondeado (<code>50px</code>), relleno de <code>0.8rem 2rem</code>, letra en negrita y el cursor con forma de mano (<code>cursor: pointer</code>). Al pasar el ratón por encima, el fondo cambia a un amarillo más oscuro (<code>#e6b800</code>).</p>
+                        <p class="text-success small mb-2">✅ <strong>Comprueba:</strong> al pasar el ratón, el cursor es una mano y el botón se oscurece; al sacarlo, vuelve al amarillo.</p>
+                        <blockquote class="border-start border-4 border-secondary ps-3 text-body-secondary small mb-0">Pista: <code>:hover</code> se escribe pegado al selector, sin espacio. Es una regla aparte que solo se aplica mientras el ratón está encima: dentro va <strong>solo</strong> lo que cambia.</blockquote>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-dark me-1">6</span> El enlace de ayuda</h3>
+                        <p class="mb-2">En <code>.acciones</code>, el botón a la izquierda y "¿Necesitas ayuda?" a la derecha, alineados en vertical. El enlace, azul y sin subrayado; con el ratón encima, subrayado.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> el botón y el enlace están en la misma línea, uno en cada punta. El subrayado aparece solo con el ratón encima.</p>
+                    </div>
+                    <div class="list-group-item">
+                        <h3 class="h6 fw-bold mb-2"><span class="badge bg-info text-dark me-1">Ampliación (no obligatoria para SMR2)</span> Detalles</h3>
+                        <p class="mb-2">La casilla y su texto, en la misma línea, centrados en vertical y separados <code>0.5rem</code>, con <code>1.5rem</code> de margen abajo. Los campos, con el ratón encima, cambian el color del borde a amarillo.</p>
+                        <p class="text-success small mb-0">✅ <strong>Comprueba:</strong> al pasar el ratón por cada campo, su borde se pone amarillo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entrega -->
+    <section id="entrega" class="alert alert-success shadow-sm">
+        <h2 class="h4 alert-heading">✅ Entrega</h2>
+        <ul class="mb-2">
+            <li>Comprime <strong>toda</strong> la carpeta <code>semana-1</code> en un ZIP con tu nombre: <code>apellido-nombre-semana-1.zip</code>.</li>
+            <li>Tiene que tener tus 6 carpetas de ejercicios, con <code>arbol.txt</code>, <code>roto.html</code> y <code>css/roto.css</code> arreglados (E1) y <code>predicciones.txt</code> completo (E2).</li>
+            <li>Súbelo a la Tarea de Moodle de esta semana, al final de la tercera hora.</li>
+        </ul>
+        <hr>
+        <p class="mb-0">Lo que no llegues a terminar, entrégalo de todas formas: se valora cada paso con su ✅ cumplido. Un árbol bien hecho y una predicción bien explicada valen aunque el CSS esté a medias.</p>
+    </section>
+
+    <!-- Criterios de evaluación -->
+    <section id="evaluacion" class="card shadow-sm mb-4">
+        <div class="card-header bg-white">
+            <h2 class="h5 mb-0">📊 Criterios de evaluación</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive mb-3">
+                <table class="table table-bordered table-striped align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr><th>Criterio</th><th class="text-center">Peso</th><th>Se valora</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Comprobaciones cumplidas</strong></td><td class="text-center"><span class="badge text-bg-warning">50 %</span></td><td>Cada ✅ <strong>Comprueba</strong> se cumple al abrir la página en el navegador.</td></tr>
+                        <tr><td><strong>Explicaciones</strong></td><td class="text-center"><span class="badge text-bg-warning">30 %</span></td><td><code>arbol.txt</code> correcto, los <code>ARREGLO</code> del paso roto con su porqué, y los <strong>POR QUÉ</strong> de <code>predicciones.txt</code> (no la predicción: la explicación).</td></tr>
+                        <tr><td><strong>Código limpio</strong></td><td class="text-center"><span class="badge text-bg-warning">20 %</span></td><td>Sangría de 4 espacios, etiquetas bien cerradas, clases con los nombres del enunciado, cada regla en la caja que le corresponde.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-body-secondary mb-0">SMR2 se evalúa sobre los pasos obligatorios; las ampliaciones suman. En DAW1, DAM1 y ASIR1, las ampliaciones forman parte del ejercicio.</p>
+        </div>
+    </section>
+
+    <!-- Bootstrap usado en esta página -->
+    <footer class="text-body-secondary small border-top pt-3">
+        <p class="mb-1"><strong>Para estudiar en casa:</strong> abre <code>apuntes/apuntes.html</code>. Tiene todo lo de esta semana explicado y un autotest con respuestas.</p>
+        <p class="mb-1"><strong>¿Te has dado cuenta?</strong> Esta consigna está hecha con Bootstrap, que por dentro usa mucho flex. Abre el inspector (F12) y busca estos componentes y clases:</p>
+        <p class="mb-0">
+            <span class="badge text-bg-secondary">card</span>
+            <span class="badge text-bg-secondary">alert</span>
+            <span class="badge text-bg-secondary">badge</span>
+            <span class="badge text-bg-secondary">nav-pills</span>
+            <span class="badge text-bg-secondary">collapse</span>
+            <span class="badge text-bg-secondary">list-group</span>
+            <span class="badge text-bg-secondary">table-striped</span>
+            <span class="badge text-bg-secondary">d-flex</span>
+            <span class="badge text-bg-secondary">flex-wrap</span>
+            <span class="badge text-bg-secondary">justify-content-between</span>
+        </p>
+    </footer>
+
+</div>
+<!-- CONTENIDO PARA MOODLE: copiar hasta aquí -->
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

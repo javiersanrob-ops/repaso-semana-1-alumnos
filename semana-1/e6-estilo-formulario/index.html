@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+    E6 · Dar estilo al formulario
+    Este HTML ya está hecho: NO lo toques.
+    Es un formulario distinto al del E5 (el check-in online), para que todos empiecen igual.
+    Tu trabajo es el CSS (css/estilos.css).
+-->
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E6 · Estilo del formulario · Check-in online</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header class="cabecera">
+        <h1>vueling</h1>
+    </header>
+
+    <main>
+        <form class="formulario" action="" method="get">
+
+            <h2>Check-in online</h2>
+            <p class="explicacion">Puedes hacer el check-in desde 48 horas antes de la salida del vuelo.</p>
+
+            <div class="fila">
+                <div class="campo">
+                    <label for="reserva">Código de reserva</label>
+                    <input type="text" id="reserva" name="reserva" placeholder="Ej.: K7X2QP">
+                </div>
+                <div class="campo">
+                    <label for="apellido">Primer apellido</label>
+                    <input type="text" id="apellido" name="apellido">
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="campo">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="nombre@correo.com">
+                </div>
+                <div class="campo">
+                    <label for="asiento">Preferencia de asiento</label>
+                    <select id="asiento" name="asiento">
+                        <option value="ventanilla">Ventanilla</option>
+                        <option value="pasillo">Pasillo</option>
+                        <option value="indiferente">Me da igual</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="opcion">
+                <input type="checkbox" id="tarjeta-embarque" name="tarjeta-embarque">
+                <label for="tarjeta-embarque">Enviarme la tarjeta de embarque por email</label>
+            </div>
+
+            <div class="acciones">
+                <button type="submit" class="boton">Hacer check-in</button>
+                <a href="#" class="enlace">¿Necesitas ayuda?</a>
+            </div>
+
+        </form>
+    </main>
+
+</body>
+
+</html>
