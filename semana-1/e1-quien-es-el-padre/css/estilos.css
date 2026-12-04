@@ -68,15 +68,6 @@ h2{
 }
 
 
-/* ===== PASO 2: haz visibles las cajas (padre e hijos) ===== */
-.tarjetas{
-    outline: 3px solid red;
-}
-
-.tarjeta{
-    outline: 2px dashed blue;
-}
-
 /* ===== PASO 3: las tarjetas en fila ===== */
 .tarjetas{
     display: flex;

@@ -12,21 +12,42 @@ h1{
 
 
 /* ===== PASO 3: bordes simples ===== */
+table{
+    border-collapse: collapse;
+}
 
-
+th,
+td{
+    border: 1px solid #999999;
+}
 
 /* ===== PASO 4: espacio en las celdas y cabecera amarilla ===== */
+th,
+td{
+    padding: 0.6rem 1rem;
+}
 
-
+th{
+    background-color: #ffcc00;
+}
 
 /* ===== PASO 5: filas alternas ===== */
-
-
+.alterna{
+    background-color: #f2f2f2;
+}
 
 /* ===== PASO 6: centrar la tabla ===== */
-
-
+table{
+    width: 80%;
+    margin: 2rem auto;
+}
 
 /* ===== AMPLIACIÓN: precios a la derecha y pie de tabla ===== */
+.precio{
+    text-align: right;
+}
 
+tfoot td{
+    text-align: center;
+}
 

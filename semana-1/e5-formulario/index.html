@@ -16,13 +16,74 @@
 
     <h1>Buscar vuelos</h1>
 
-    <!-- PASO 1: el form -->
+    <form action="" method="get">
+        <fieldset>
+            <legend>Tu viaje</legend>
 
-    <!-- PASO 2: primer grupo "Tu viaje" -->
+            <p>Tipo de viaje</p>
+            <input type="radio" id="ida-vuelta" name="tipo-viaje" value="ida-vuelta" checked>
+            <label for="ida-vuelta">Ida y vuelta</label>
+            <input type="radio" id="solo-ida" name="tipo-viaje" value="solo-ida">
+            <label for="solo-ida">Solo ida</label>
 
-    <!-- PASO 3: segundo grupo "Tus datos" -->
+            <p>
+                <label for="origen">Origen</label>
+                <select id="origen" name="origen">
+                    <option value="Barcelona">Barcelona</option>
+                    <option value="Madrid">Madrid</option>
+                    <option value="Sevilla">Sevilla</option>
+                    <option value="Valencia">Valencia</option>
+                    <option value="Bilbao">Bilbao</option>
+                </select>
+            </p>
 
-    <!-- PASO 4: el botón -->
+            <p>
+                <label for="destino">Destino</label>
+                <input type="text" id="destino" name="destino" placeholder="Ej.: Palma" required>
+            </p>
+
+            <p>
+                <label for="ida">Fecha de ida</label>
+                <input type="date" id="ida" name="ida">
+            </p>
+
+            <p>
+                <label for="vuelta">Fecha de vuelta</label>
+                <input type="date" id="vuelta" name="vuelta">
+            </p>
+
+            <p>
+                <label for="pasajeros">Pasajeros</label>
+                <input type="number" id="pasajeros" name="pasajeros" value="1" min="1" max="9">
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Tus datos</legend>
+
+            <p>
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </p>
+
+            <p>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="nombre@correo.com" required>
+            </p>
+
+            <p>
+                <input type="checkbox" id="ofertas" name="ofertas">
+                <label for="ofertas">Quiero recibir ofertas por email</label>
+            </p>
+
+            <p>
+                <label for="comentarios">Comentarios</label>
+                <textarea id="comentarios" name="comentarios" rows="4"></textarea>
+            </p>
+        </fieldset>
+
+        <button type="submit">Buscar vuelos</button>
+    </form>
 
 </body>
 

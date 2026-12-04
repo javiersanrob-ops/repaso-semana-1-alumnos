@@ -8,6 +8,10 @@ body{
     background-color: #f4f4f4;
 }
 
+*{
+    box-sizing: border-box;
+}
+
 .cabecera{
     background-color: #ffcc00;
     padding: 1rem 2rem;
@@ -24,29 +28,82 @@ body{
 
 
 /* ===== PASO 1: la tarjeta del formulario, centrada ===== */
-
-
+.formulario{
+    width: 100%;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+}
 
 /* ===== PASO 2: cada label encima de su campo ===== */
-
-
+.campo{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.3rem;
+}
 
 /* ===== PASO 3: dos campos por fila ===== */
-
-
+.fila{
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
 
 /* ===== PASO 4: campos más cómodos ===== */
-
-
+.campo input,
+.campo select{
+    width: 100%;
+    padding: 0.6rem;
+    border: 2px solid #cccccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
 
 /* ===== PASO 5: el botón y su :hover ===== */
+.boton{
+    padding: 0.8rem 2rem;
+    background-color: #ffcc00;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-
+.boton:hover{
+    background-color: #e6b800;
+}
 
 /* ===== PASO 6: el enlace de ayuda y su :hover ===== */
+.acciones{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
 
+.enlace{
+    color: #0066cc;
+    text-decoration: none;
+}
 
+.enlace:hover{
+    text-decoration: underline;
+}
 
 /* ===== AMPLIACIÓN: la casilla alineada con su texto y :hover en los campos ===== */
+.opcion{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
 
+.campo input:hover,
+.campo select:hover{
+    border-color: #ffcc00;
+}
 
